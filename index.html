@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ISC2 CC Interactive Study Hub &amp; Mock Exam (Sept 2026 Blueprint)</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar Navigation -->
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-badge">CC</div>
+        <div>
+          <div class="brand-title">ISC2 CC Study Hub</div>
+          <div class="brand-sub">Sept 2026 Blueprint</div>
+        </div>
+        <button class="sidebar-close" id="sidebarClose" aria-label="Close navigation">&times;</button>
+      </div>
+
+      <nav class="nav-list" id="navList">
+        <div class="nav-group-label">Exam Strategy</div>
+        <button class="nav-item active" data-view="overview">
+          <span class="nav-dot" style="background:#06b6d4"></span>
+          <span>Overview &amp; Blueprint</span>
+        </button>
+
+        <div class="nav-group-label">Study Domains</div>
+        <button class="nav-item" data-view="d1">
+          <span class="nav-dot" style="background:#06b6d4"></span>
+          <span>D1 · Security Principles</span>
+          <span class="nav-weight">24.0%</span>
+        </button>
+        <button class="nav-item" data-view="d2">
+          <span class="nav-dot" style="background:#8b5cf6"></span>
+          <span>D2 · Governance &amp; BC/DR</span>
+          <span class="nav-weight">17.3%</span>
+        </button>
+        <button class="nav-item" data-view="d3">
+          <span class="nav-dot" style="background:#10b981"></span>
+          <span>D3 · IAM &amp; Access</span>
+          <span class="nav-weight">20.0%</span>
+        </button>
+        <button class="nav-item" data-view="d4">
+          <span class="nav-dot" style="background:#f59e0b"></span>
+          <span>D4 · Networking &amp; Cloud</span>
+          <span class="nav-weight">21.3%</span>
+        </button>
+        <button class="nav-item" data-view="d5">
+          <span class="nav-dot" style="background:#f43f5e"></span>
+          <span>D5 · SecOps &amp; IR</span>
+          <span class="nav-weight">17.3%</span>
+        </button>
+
+        <div class="nav-group-label">Review &amp; Practice</div>
+        <button class="nav-item" data-view="comparisons">
+          <span class="nav-dot" style="background:#a855f7"></span>
+          <span>All Comparisons Hub</span>
+        </button>
+        <button class="nav-item" data-view="flashcards">
+          <span class="nav-dot" style="background:#14b8a6"></span>
+          <span>Flashcards (35)</span>
+        </button>
+        <button class="nav-item nav-item-accent" data-view="exam">
+          <span class="nav-dot" style="background:#f97316"></span>
+          <span>Real Mock Exam (125 Qs)</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="progress-card">
+          <div class="progress-row">
+            <span>Topics Studied</span>
+            <strong id="sidebarTopicStat">0 / 0</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill" id="sidebarTopicBar" style="width:0%"></div>
+          </div>
+          <div class="progress-row" style="margin-top:8px">
+            <span>Flashcards Mastered</span>
+            <strong id="sidebarCardStat">0 / 35</strong>
+          </div>
+          <div class="progress-track">
+            <div class="progress-fill progress-emerald" id="sidebarCardBar" style="width:0%"></div>
+          </div>
+          <div class="progress-row" style="margin-top:10px">
+            <span>Best Exam Score</span>
+            <strong id="sidebarBestScore">—</strong>
+          </div>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebarBackdrop"></div>
+
+    <!-- Main Column -->
+    <div class="main-column">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="icon-btn mobile-menu-btn" id="menuToggle" aria-label="Open menu">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+          </button>
+          <div class="search-wrap">
+            <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="search" id="globalSearch" placeholder="Search topics, comparisons, ports, terms (e.g. RPO, DAC, SSH, AI)..." autocomplete="off">
+            <div class="search-results" id="searchResults" hidden></div>
+          </div>
+        </div>
+        <div class="topbar-right">
+          <button class="btn-subtle" id="themeToggle" title="Toggle Dark/Light Theme">
+            <span id="themeIcon">☀️</span>
+            <span class="hide-sm" id="themeLabel">Light</span>
+          </button>
+          <button class="btn-primary-sm" id="quickExamBtn">Take Mock Exam</button>
+        </div>
+      </header>
+
+      <main class="content" id="mainContent">
+        <!-- Rendered dynamically by app.js -->
+      </main>
+    </div>
+  </div>
+
+  <!-- Diagram Zoom Modal -->
+  <div class="modal-overlay" id="diagramModal" hidden>
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h3 id="modalTitle">Diagram Preview</h3>
+        <button class="icon-btn" id="modalClose" aria-label="Close modal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Standard defer scripts for 100% offline / file:// compatibility -->
+  <script src="data/diagrams.js" defer></script>
+  <script src="data/notes.js" defer></script>
+  <script src="data/questions-d1.js" defer></script>
+  <script src="data/questions-d2.js" defer></script>
+  <script src="data/questions-d3.js" defer></script>
+  <script src="data/questions-d4.js" defer></script>
+  <script src="data/questions-d5.js" defer></script>
+  <script src="data/questions.js" defer></script>
+  <script src="app.js" defer></script>
+</body>
+</html>
